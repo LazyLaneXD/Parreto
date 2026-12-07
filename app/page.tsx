@@ -14,7 +14,7 @@ export default function HomePage() {
   }, [])
 
   function launchParreto() {
-    const opened = window.open("/app", "_blank")
+    const opened = window.open("/app", "parreto-editor", "popup=yes,width=1440,height=960,resizable=yes,scrollbars=yes")
     if (opened) opened.opener = null
     else window.location.assign("/app")
     setConfirmOpen(false)

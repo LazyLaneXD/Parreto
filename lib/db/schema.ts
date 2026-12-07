@@ -56,4 +56,32 @@ export const projects = pgTable("projects", {
   updatedAt: timestamp("updatedAt").notNull().defaultNow(),
 })
 
-export type ProjectAdjustments = { brightness: number; contrast: number; saturation: number; warmth: number; blur: number }
+export type EditorPoint = { x: number; y: number }
+export type EditorStroke = { points: EditorPoint[]; size: number; color: string; erase: boolean }
+export type EditorAttribution = { author: string; license: string; licenseUrl: string; pageUrl: string }
+export type EditorLayer = {
+  id: string
+  name: string
+  type: "paint" | "text" | "image"
+  visible: boolean
+  opacity: number
+  x?: number
+  y?: number
+  width?: number
+  height?: number
+  text?: string
+  color?: string
+  fontSize?: number
+  imageData?: string
+  strokes?: EditorStroke[]
+  attribution?: EditorAttribution
+}
+export type ProjectAdjustments = {
+  brightness: number
+  contrast: number
+  saturation: number
+  warmth: number
+  blur: number
+  flipped: boolean
+  layers: EditorLayer[]
+}
