@@ -3,7 +3,7 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: "Parreto — Make the image you imagined",
-  description: "A thoughtful, free photo editor for your next big idea. Created by Adept Office.",
+  description: "A thoughtful photo editor. Sign in to save your projects and pick up where you left off.",
   applicationName: "Parreto",
   authors: [{ name: "Adept Office" }],
 }
